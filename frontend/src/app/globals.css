@@ -1,0 +1,57 @@
+/* Navikenz brand: deep teal #1B4F6E · crimson #B33535 · cream #EFE9E0 */
+:root {
+  --color-bg: #0D1B25;
+  --color-panel: #122030;
+  --color-border: #1C3248;
+  --color-accent: #1E9EB8;      /* Navikenz teal — brightened for dark bg */
+  --color-crimson: #C04040;     /* Navikenz crimson */
+  --color-file: #E8B84B;        /* amber — File Read node */
+  --color-node: #162535;
+  --color-wait: #4D4077;
+  --color-text-high: #FFFFFF;
+  --color-text-mid: #8DA0B0;
+  --color-text-low: #5E7080;
+  --color-discovery: #0ea5e9;
+}
+
+[data-theme="light"] {
+  --color-bg: #EFE9E0;          /* Navikenz warm cream */
+  --color-panel: #FFFFFF;
+  --color-border: #C8BEB6;
+  --color-accent: #1B4F6E;      /* Navikenz deep teal */
+  --color-crimson: #B33535;     /* Navikenz crimson */
+  --color-file: #C08020;        /* amber — darker for light bg */
+  --color-node: #FFFFFF;
+  --color-wait: #6E5FA6;
+  --color-text-high: #0D1B25;
+  --color-text-mid: #4A6070;
+  --color-text-low: #7A909E;
+  --color-discovery: #0284c7;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text-high);
+}
+
+@keyframes nodeRunPulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.7); }
+}
+
+.node-running {
+  animation: nodeRunPulse 0.75s ease-in-out infinite;
+}

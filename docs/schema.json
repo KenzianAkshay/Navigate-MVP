@@ -1,0 +1,56 @@
+{
+  "database": "SQLite",
+  "file": "data/navigate.db",
+  "tables": {
+    "users": {
+      "description": "Registered users. MVP seeds one row; schema supports multiple for future.",
+      "columns": {
+        "id":         { "type": "INTEGER", "constraints": ["PRIMARY KEY", "AUTOINCREMENT"] },
+        "username":   { "type": "TEXT",    "constraints": ["NOT NULL", "UNIQUE"] },
+        "created_at": { "type": "TEXT",    "constraints": ["NOT NULL"], "note": "ISO 8601 UTC timestamp" }
+      },
+      "seed": [
+        { "id": 1, "username": "user" }
+      ]
+    },
+    "pipelines": {
+      "description": "One pipeline per user for MVP. Schema supports multiple pipelines per user.",
+      "columns": {
+        "id":         { "type": "INTEGER", "constraints": ["PRIMARY KEY", "AUTOINCREMENT"] },
+        "user_id":    { "type": "INTEGER", "constraints": ["NOT NULL", "REFERENCES users(id)"] },
+        "name":       { "type": "TEXT",    "constraints": ["NOT NULL"], "default": "Untitled Pipeline" },
+        "created_at": { "type": "TEXT",    "constraints": ["NOT NULL"] },
+        "updated_at": { "type": "TEXT",    "constraints": ["NOT NULL"] }
+      },
+      "indexes": [
+        { "columns": ["user_id"], "unique": false }
+      ]
+    },
+    "nodes": {
+      "description": "Canvas nodes belonging to a pipeline. id is the React Flow node ID (e.g. 'node_1').",
+      "columns": {
+        "id":          { "type": "TEXT",  "constraints": ["PRIMARY KEY"], "note": "React Flow node ID" },
+        "pipeline_id": { "type": "INTEGER", "constraints": ["NOT NULL", "REFERENCES pipelines(id) ON DELETE CASCADE"] },
+        "type":        { "type": "TEXT",  "constraints": ["NOT NULL"], "allowed": ["start", "end", "fileRead"] },
+        "position_x":  { "type": "REAL",  "constraints": ["NOT NULL"] },
+        "position_y":  { "type": "REAL",  "constraints": ["NOT NULL"] },
+        "data":        { "type": "TEXT",  "constraints": ["NOT NULL"], "note": "JSON blob — e.g. {\"fileName\":\"a.txt\",\"content\":\"...\"}" }
+      },
+      "indexes": [
+        { "columns": ["pipeline_id"], "unique": false }
+      ]
+    },
+    "edges": {
+      "description": "Directed connections between nodes in a pipeline.",
+      "columns": {
+        "id":             { "type": "TEXT",    "constraints": ["PRIMARY KEY"], "note": "React Flow edge ID" },
+        "pipeline_id":    { "type": "INTEGER", "constraints": ["NOT NULL", "REFERENCES pipelines(id) ON DELETE CASCADE"] },
+        "source_node_id": { "type": "TEXT",    "constraints": ["NOT NULL", "REFERENCES nodes(id) ON DELETE CASCADE"] },
+        "target_node_id": { "type": "TEXT",    "constraints": ["NOT NULL", "REFERENCES nodes(id) ON DELETE CASCADE"] }
+      },
+      "indexes": [
+        { "columns": ["pipeline_id"], "unique": false }
+      ]
+    }
+  }
+}
